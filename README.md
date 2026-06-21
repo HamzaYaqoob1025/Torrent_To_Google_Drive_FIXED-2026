@@ -14,7 +14,25 @@
 > The original project by [FKLC](https://github.com/FKLC/Torrent-To-Google-Drive-Downloader) broke due to
 > libtorrent 2.x API changes. This fork fixes all 5 breaking bugs and adds a new File Manager feature.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HamzaYaqoob1025/Torrent_To_Google_Drive_FIXED-2026/blob/main/Torrent_To_Google_Drive_FIXED.ipynb)
+</div>
+
+---
+
+## 🚀 One-Click Launch
+
+<div align="center">
+
+### Click below — the notebook opens instantly in **your own** Google Colab account
+
+[![Open in Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HamzaYaqoob1025/Torrent_To_Google_Drive_FIXED-2026/blob/main/Torrent_To_Google_Drive_FIXED.ipynb)
+
+**👆 Click that button → notebook opens in Colab → run cells top to bottom → done**
+
+> 💡 **How it works:** The button links to Google's official Colab GitHub integration.
+> It loads the notebook directly from this repo into **your personal Colab session**.
+> No download needed. No account linking needed. Just click and run.
+>
+> You must be signed in to your Google account for the notebook to open correctly.
 
 </div>
 
@@ -261,8 +279,13 @@ Priority values are passed as a list to `handle.prioritize_files(prios)` where i
 
 ## 🚀 Usage Guide
 
-### Step 1 — Open in Colab
-Click the badge at the top, or go to [colab.research.google.com](https://colab.research.google.com) → **File → Upload notebook** → select `Torrent_To_Google_Drive_FIXED.ipynb`.
+### Step 1 — Open in Colab (3 ways)
+
+| Method | How |
+|--------|-----|
+| ✅ **Easiest** | Click the **"Open in Colab"** button at the top of this README |
+| 📎 **Direct link** | [https://colab.research.google.com/github/HamzaYaqoob1025/Torrent_To_Google_Drive_FIXED-2026/blob/main/Torrent_To_Google_Drive_FIXED.ipynb](https://colab.research.google.com/github/HamzaYaqoob1025/Torrent_To_Google_Drive_FIXED-2026/blob/main/Torrent_To_Google_Drive_FIXED.ipynb) |
+| 💾 **Manual** | Download `Torrent_To_Google_Drive_FIXED.ipynb` → go to [colab.research.google.com](https://colab.research.google.com) → **File → Upload notebook** |
 
 ### Step 2 — Run Cells in Order
 
