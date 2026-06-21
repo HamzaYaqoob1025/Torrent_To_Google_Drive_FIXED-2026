@@ -4,6 +4,53 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [2.1.0] — 2026-06-21
+
+### ✨ New Features
+
+- **Pause / Resume buttons (Cell 6):** Each torrent gets a `⏸ Pause` / `▶ Resume` toggle button
+  rendered alongside its progress bar. Uses `handle.pause()` / `handle.resume()` from libtorrent.
+  The button hides automatically when the torrent completes.
+
+- **Sequential download mode (Cell 2 + 4a/4b):** New `SEQUENTIAL_DOWNLOAD` global flag in Cell 2.
+  When `True`, calls `handle.set_sequential_download(True)` on every added torrent so pieces are
+  fetched in order from the beginning — ideal for video files you want to preview mid-download.
+
+- **ETA display (Cell 6):** Estimated time remaining is calculated every second as
+  `(total_wanted - total_wanted_done) / download_rate` and displayed as `Xh Xm Xs` in the
+  progress bar label. Shows `∞` when the rate is too low to estimate.
+
+- **Re-run safety check (Cell 4a/4b):** Before adding a torrent, checks whether an output folder
+  (for `.torrent` files) or a `.fastresume` file (for magnet links) already exists on Drive.
+  If found, prompts the user: `Continue anyway? (y/n)` — prevents accidental overwrites.
+
+- **Piece progress bar (Cell 6):** A 40-character `█░` block bar is printed per torrent during
+  download, built from `handle.status().pieces` (a per-piece download bitset from libtorrent).
+  Shows exactly which parts of the torrent have been downloaded.
+
+- **Resume across sessions (Cell 3b + Cell 7):**
+  - **Cell 7 (Save):** Calls `handle.save_resume_data()` for all active torrents, collects the
+    resulting `save_resume_data_alert` events, serializes the params with `lt.write_resume_data_buf()`,
+    and writes `.fastresume` files to `My Drive/Torrent/.fastresume/`.
+  - **Cell 3b (Load):** On next startup, reads those files, calls `lt.read_resume_data()` to parse
+    back into `add_torrent_params`, and re-adds the torrents to the session. Colab picks up where
+    the previous session left off.
+
+### 🏗️ Architecture Changes
+
+- Added `RESUME_DIR = SAVE_PATH + '/.fastresume'` as a new persistent state directory on Drive
+- Added 2 new cells: **Cell 3b** (load resume) and **Cell 7** (save resume)
+- Cell 6 now renders a `widgets.VBox` of `HBox(progress_bar, pause_button)` rows instead of a flat list
+- Speed formatting now auto-scales between B/s / kB/s / MB/s
+
+### ♻️ Rollback
+
+To revert to v2.0.0: `git checkout v2.0.0` or on GitHub use the **Tags** dropdown → `v2.0.0`
+
+---
+
+---
+
 ## [2.0.0] — 2026-06-21
 
 ### 🐛 Bug Fixes (Breaking — original was completely non-functional)
